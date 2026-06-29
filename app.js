@@ -148,6 +148,106 @@ const mappings = [
     reference: { label: "GSAP Cursor Tracking", url: "https://demos.gsap.com/demo/cursor-tracking-image-preview/" },
     prompt: "游標移到列表項目時顯示對應預覽圖，預覽層使用 quickTo 平滑跟隨。",
     seo: "僅作裝飾，不要成為唯一資訊來源；手機版關閉並保留可讀替代內容。"
+  },
+  {
+    name: "Lazy Loading Images（圖片延遲載入）",
+    type: "data",
+    tech: "vanilla",
+    project: "全站通用（建議納入所有內容頁）",
+    evidence: "<img loading=\"lazy\"> + width/height",
+    reference: { label: "web.dev - Browser-level image lazy loading", url: "https://web.dev/articles/browser-level-image-lazy-loading" },
+    prompt: "非首屏圖片全部加 loading='lazy'，並設定 width/height 或 aspect-ratio 保留版位。",
+    seo: "可改善效能與 LCP，但首屏主圖不要 lazy；否則會拖慢首屏呈現。"
+  },
+  {
+    name: "Infinite Scroll + Pagination Fallback",
+    type: "scroll",
+    tech: "vanilla",
+    project: "列表頁（新聞/案例）",
+    evidence: "IntersectionObserver 觸發載入 + 可索引分頁 URL",
+    reference: { label: "Google Search Central - Infinite scroll", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading#paginated-infinite-scroll" },
+    prompt: "做 infinite scroll，但保留 /page/2 這類可分享且可索引的分頁連結。",
+    seo: "只做無限滾動會造成索引缺頁，務必提供可爬取分頁。"
+  },
+  {
+    name: "Back to Top（回頂按鈕）",
+    type: "nav",
+    tech: "vanilla",
+    project: "長頁（產品規格/部落格）",
+    evidence: "固定按鈕 + scrollTo({ top: 0, behavior: 'smooth' })",
+    reference: { label: "MDN - Element.scrollTo()", url: "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTo" },
+    prompt: "頁面滾動超過 1 個 viewport 顯示回頂按鈕，點擊 smooth scroll 回頁首。",
+    seo: "對 SEO 無負面，重點是保留可鍵盤操作與 aria-label。"
+  },
+  {
+    name: "Section Reading Progress（閱讀進度條）",
+    type: "scroll",
+    tech: "vanilla",
+    project: "文章頁 / 白皮書頁",
+    evidence: "scrollY 進度映射 width/scaleX",
+    reference: { label: "MDN - Document scroll event", url: "https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event" },
+    prompt: "頁首做閱讀進度條，依 scroll 進度更新 scaleX。",
+    seo: "純輔助效果，勿覆蓋主導覽；只動 transform，避免 reflow。"
+  },
+  {
+    name: "Modal Dialog（可存取彈窗）",
+    type: "overlay",
+    tech: "vanilla",
+    project: "下載型錄 / 表單詢問",
+    evidence: "focus trap + ESC 關閉 + aria-modal",
+    reference: { label: "WAI-ARIA Modal Dialog Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" },
+    prompt: "做無障礙 modal：開啟後 focus 進彈窗、ESC 可關閉、關閉後回到觸發按鈕。",
+    seo: "彈窗內重要內容需在 HTML 可索引，不要只靠 JS 遠端注入。"
+  },
+  {
+    name: "Toast / Snackbar（操作回饋）",
+    type: "micro",
+    tech: "vanilla",
+    project: "表單送出 / 加入收藏",
+    evidence: "固定角落浮層 + auto-dismiss",
+    reference: { label: "Material 3 Snackbar", url: "https://m3.material.io/components/snackbar/overview" },
+    prompt: "操作成功後顯示 2-4 秒 snackbar，訊息短且可關閉。",
+    seo: "僅屬互動回饋，不影響 SEO；避免遮住主要 CTA 或可讀內容。"
+  },
+  {
+    name: "Form Inline Validation（即時表單驗證）",
+    type: "data",
+    tech: "vanilla",
+    project: "聯絡我們 / 詢價表單",
+    evidence: "input/change 時驗證 + aria-invalid",
+    reference: { label: "MDN - Constraint validation", url: "https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation" },
+    prompt: "做 inline validation：欄位失焦即顯示錯誤提示，送出前再次檢查。",
+    seo: "可提升轉換；與 SEO 間接正相關（更少跳出、更好互動訊號）。"
+  },
+  {
+    name: "Breadcrumb（麵包屑導覽）",
+    type: "nav",
+    tech: "vanilla",
+    project: "產品分類 > 產品詳情",
+    evidence: "頁首層級連結 + schema.org BreadcrumbList",
+    reference: { label: "Google Breadcrumb structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb" },
+    prompt: "內頁加 breadcrumb，路徑可點回上層，並加入 JSON-LD BreadcrumbList。",
+    seo: "對 SEO 很實用，可強化資訊架構與搜尋結果可讀性。"
+  },
+  {
+    name: "FAQ Structured Data + Accordion",
+    type: "data",
+    tech: "vanilla",
+    project: "FAQ 區塊",
+    evidence: "可展開 FAQ + FAQPage JSON-LD",
+    reference: { label: "Google FAQ structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/faqpage" },
+    prompt: "FAQ 用 accordion 呈現，同時輸出 FAQPage 結構化資料。",
+    seo: "FAQ 文字要真實可見；不可只有 schema 沒內容。"
+  },
+  {
+    name: "Video Poster + Click-to-Play",
+    type: "micro",
+    tech: "vanilla",
+    project: "品牌首頁影片區",
+    evidence: "poster image + 點擊後才載入/播放影片",
+    reference: { label: "web.dev - lazy-loading video", url: "https://web.dev/articles/lazy-loading-video" },
+    prompt: "影片先顯示 poster 與播放按鈕，點擊後再初始化影片播放。",
+    seo: "可改善首屏速度；避免自動播放大影片拖累 LCP。"
   }
 ];
 
@@ -163,7 +263,11 @@ const references = [
   { label: "Rive", url: "https://rive.app/" },
   { label: "Lottielab", url: "https://lottielab.com/" },
   { label: "Spline", url: "https://spline.design/" },
-  { label: "anime.js", url: "https://animejs.com/" }
+  { label: "anime.js", url: "https://animejs.com/" },
+  { label: "Google Search Central", url: "https://developers.google.com/search/docs" },
+  { label: "web.dev", url: "https://web.dev/" },
+  { label: "MDN Web Docs", url: "https://developer.mozilla.org/" },
+  { label: "WAI-ARIA APG", url: "https://www.w3.org/WAI/ARIA/apg/" }
 ];
 
 const body = document.getElementById("mappingBody");
