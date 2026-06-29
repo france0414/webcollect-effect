@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCollect 專案效果對照表</title>
+  <meta name="description" content="把參考網站效果對應到你目前專案落地實作的互動效果與 AI 提示詞。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">WebCollect / Motion Mapping</p>
+    <h1>專案效果對照表</h1>
+    <p class="sub">
+      將你提供的參考網站，對應到目前專案已落地的前端效果，讓團隊能直接用正確名詞跟 AI 溝通。
+    </p>
+    <div class="meta">
+      <span>更新日期：2026-06-29</span>
+      <span>資料來源：reference-intake + collections + three-builds</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <label>
+        關鍵字搜尋
+        <input id="searchInput" type="search" placeholder="例如：scroll reveal / drawer / gsap" />
+      </label>
+      <label>
+        效果類型
+        <select id="typeFilter">
+          <option value="all">全部</option>
+          <option value="scroll">Scroll</option>
+          <option value="nav">導覽/結構</option>
+          <option value="overlay">彈層/切換</option>
+          <option value="micro">微互動</option>
+          <option value="data">資料呈現</option>
+        </select>
+      </label>
+      <label>
+        技術來源
+        <select id="techFilter">
+          <option value="all">全部</option>
+          <option value="vanilla">Vanilla JS/CSS</option>
+          <option value="gsap">GSAP</option>
+          <option value="motion">Motion/Framer</option>
+          <option value="tooling">Design Tool / Asset</option>
+        </select>
+      </label>
+      <button id="resetBtn" type="button">重設</button>
+    </section>
+
+    <section class="panel">
+      <h2>SEO 優先互動規則</h2>
+      <ul class="seo-rules">
+        <li>核心內容先出現在 HTML：不要等動畫觸發後才把主文案注入。</li>
+        <li>動畫只動 <code>transform</code> / <code>opacity</code>：避免 CLS。</li>
+        <li>Smooth scroll 可以用，但章節要有真實錨點、標題階層與連結。</li>
+        <li>重動效只放品牌段落，產品/服務/FAQ 區塊優先可讀與可索引。</li>
+        <li>必做 <code>prefers-reduced-motion</code> 降階，避免效能與可用性風險。</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="table-meta">
+        <h2>效果對照</h2>
+        <p id="resultCount"></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>效果名稱</th>
+              <th>專案實作</th>
+              <th>檔案證據</th>
+              <th>對應參考網站</th>
+              <th>AI 描述句</th>
+              <th>SEO 風險與避坑</th>
+            </tr>
+          </thead>
+          <tbody id="mappingBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>你提供的參考網站池</h2>
+      <ul id="refList" class="ref-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for internal alignment: design + frontend + AI prompting.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
